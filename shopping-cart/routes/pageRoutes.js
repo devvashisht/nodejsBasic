@@ -1,0 +1,46 @@
+
+const express = require("express");
+const router = express.Router();
+
+const Product = require("../models/Product");
+
+// Product listing page
+router.get("/products", async (req, res, next) => {
+    try {
+        const products = await Product.find()
+            .sort({ createdAt: -1 });
+
+        res.render("products/index", {
+            title: "Our Products",
+            products
+        });
+
+    } catch (error) {
+        next(error);
+    }
+});
+// SHOPPING CART PAGE
+router.get("/cart", (req, res) => {
+    res.render("cart/index", {
+        title: "My Shopping Cart"
+    });
+});
+// LOGIN PAGE
+router.get("/login", (req, res) => {
+    res.render("login", {
+        title: "Login"
+    });
+});
+
+// REGISTRATION PAGE
+router.get("/register", (req, res) => {
+    res.render("register", {
+        title: "Create Account"
+    });
+});
+router.get("/socket-test", (req, res) => {
+  res.render("socket-test", {
+    title: "Socket.IO Test",
+  });
+});
+module.exports = router;

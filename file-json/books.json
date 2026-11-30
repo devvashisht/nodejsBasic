@@ -1,0 +1,11 @@
+
+[
+  {
+    "id": 1,
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "status": "read",
+    "description": "A book about writing clean code",
+    "date": "2026-11-20"
+  }
+]

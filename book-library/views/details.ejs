@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= book.title %> - Book Details</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <div class="details-card">
+
+            <h1><%= book.title %></h1>
+
+            <h3>By <%= book.author %></h3>
+
+            <p><strong>Description:</strong></p>
+
+            <p><%= book.description || "No description available." %></p>
+
+            <p>
+                <strong>Status:</strong>
+                <%= book.status %>
+            </p>
+
+            <p>
+                <strong>Date Added:</strong>
+                <%= new Date(book.date).toLocaleDateString() %>
+            </p>
+
+            <a href="/">Back to Library</a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

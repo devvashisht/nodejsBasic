@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Book Library</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>My Book Library</h1>
+        <p>Manage your reading journey</p>
+    </header>
+
+    <main class="container">
+
+        <section class="form-section">
+            <h2>Add a New Book</h2>
+
+            <form id="bookForm">
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Book Title"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="author"
+                    placeholder="Author Name"
+                    required
+                >
+
+                <textarea
+                    id="description"
+                    placeholder="Book Description"
+                ></textarea>
+
+                <select id="status">
+                    <option value="unread">Unread</option>
+                    <option value="read">Read</option>
+                </select>
+
+                <button type="submit">Add Book</button>
+
+            </form>
+
+            <p id="message" role="status"></p>
+        </section>
+
+        <section class="books-section">
+
+            <h2>My Books</h2>
+
+            <div class="filters">
+                <a href="/" class="<%= selectedStatus === 'all' ? 'active' : '' %>">
+                    All Books
+                </a>
+
+                <a href="/?status=read"
+                   class="<%= selectedStatus === 'read' ? 'active' : '' %>">
+                    Read
+                </a>
+
+                <a href="/?status=unread"
+                   class="<%= selectedStatus === 'unread' ? 'active' : '' %>">
+                    Unread
+                </a>
+            </div>
+
+            <div class="book-grid">
+
+                <% if (books.length === 0) { %>
+
+                    <p>No books found. Add your first book!</p>
+
+                <% } %>
+
+                <% books.forEach(book => { %>
+
+                    <div class="book-card" data-id="<%= book.id %>">
+
+                        <h3><%= book.title %></h3>
+
+                        <p>
+                            Author: <%= book.author %>
+                        </p>
+
+                        <p>
+                            <%= book.description %>
+                        </p>
+
+                        <span class="status <%= book.status %>">
+                            <%= book.status %>
+                        </span>
+
+                        <p class="date">
+                            Added:
+                            <%= new Date(book.date).toLocaleDateString() %>
+                        </p>
+
+                        <div class="actions">
+
+                            <a href="/books/<%= book.id %>">
+                                View Details
+                            </a>
+
+                            <button
+                                class="toggle-status"
+                                data-status="<%= book.status %>"
+                            >
+                                Mark as <%= book.status === "read" ? "Unread" : "Read" %>
+                            </button>
+
+                            <button
+                                class="delete-book"
+                            >
+                                Delete
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                <% }) %>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/js/app.js"></script>
+
+</body>
+</html>
