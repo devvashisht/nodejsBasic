@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Node.js learning workspace: standalone practice scripts plus two Express apps. It is not a git repository.
+Node.js learning workspace: standalone practice scripts plus two Express apps. It is a git repository, with `origin` at https://github.com/devvashisht/nodejsBasic (branch `main`).
 
 ## Layout
 
