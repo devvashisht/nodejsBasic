@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const express = require("express");
@@ -58,20 +57,14 @@ io.on("connection", async (socket) => {
   console.log(`Joined private room: ${userRoom}`);
 
   // Send initial message from server to browser
-  socket.emit(
-    "server-message",
-    "Hello from the Node.js server!"
-  );
+  socket.emit("server-message", "Hello from the Node.js server!");
 
   // Receive message from browser
   socket.on("client-message", (message) => {
     console.log("Message received from browser:", message);
 
     // Respond to the same browser
-    socket.emit(
-      "server-message",
-      "Server received: " + message
-    );
+    socket.emit("server-message", "Server received: " + message);
   });
 
   // Handle disconnection
@@ -82,7 +75,7 @@ io.on("connection", async (socket) => {
 
 // Validate environment variables
 if (!process.env.MONGO_URI || !process.env.JWT_SECRET) {
-    throw new Error("MONGO_URI and JWT_SECRET are required");
+  throw new Error("MONGO_URI and JWT_SECRET are required");
 }
 
 // Built-in middleware
@@ -94,16 +87,16 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 // Test route
 app.get("/", (req, res) => {
-    res.json({
-        success: true,
-        message: "Shopping Cart API is running"
-    });
+  res.json({
+    success: true,
+    message: "Shopping Cart API is running",
+  });
 });
 // Test EJS frontend
 app.get("/ejs-test", (req, res) => {
-    res.render("home", {
-        title: "My Shopping Store"
-    });
+  res.render("home", {
+    title: "My Shopping Store",
+  });
 });
 app.use(express.static(path.join(__dirname, "public")));
 // Authentication routes
@@ -116,40 +109,38 @@ app.use("/api/cart", cartRoutes);
 app.use("/", pageRoutes);
 // Unknown route handler
 app.use((req, res) => {
-    res.status(404).json({
-        success: false,
-        message: "Route not found"
-    });
+  res.status(404).json({
+    success: false,
+    message: "Route not found",
+  });
 });
-
-
 
 // Error handling middleware
 app.use((err, req, res, next) => {
-    console.error(err);
+  console.error(err);
 
-    if (res.headersSent) {
-        return next(err);
-    }
+  if (res.headersSent) {
+    return next(err);
+  }
 
-    res.status(500).json({
-        success: false,
-        message: "Internal server error"
-    });
+  res.status(500).json({
+    success: false,
+    message: "Internal server error",
+  });
 });
 
 // Connect database before starting server
 async function startServer() {
-    try {
-        await connectDB();
+  try {
+    await connectDB();
 
-       server.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
-    } catch (error) {
-        console.error("Application startup failed:", error);
-        process.exit(1);
-    }
+    server.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Application startup failed:", error);
+    process.exit(1);
+  }
 }
 
 startServer();
